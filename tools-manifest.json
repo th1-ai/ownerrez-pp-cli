@@ -1,0 +1,852 @@
+{
+  "api_name": "ownerrez",
+  "base_url": "https://api.ownerrez.com",
+  "description": "CLI for ownerrez",
+  "mcp_ready": "full",
+  "http_transport": "standard",
+  "auth": {
+    "type": "oauth2",
+    "header": "Authorization",
+    "format": "Bearer {OWNERREZ_ACCESS_TOKEN}",
+    "env_vars": [
+      "OWNERREZ_ACCESS_TOKEN",
+      "OWNERREZ_USERNAME"
+    ],
+    "env_var_specs": [
+      {
+        "name": "OWNERREZ_ACCESS_TOKEN",
+        "kind": "per_call",
+        "required": true,
+        "sensitive": true,
+        "inferred": true
+      },
+      {
+        "name": "OWNERREZ_USERNAME",
+        "kind": "per_call",
+        "required": true,
+        "sensitive": true,
+        "inferred": true
+      }
+    ]
+  },
+  "required_headers": [],
+  "tools": [
+    {
+      "name": "blocked_dates_create",
+      "description": "Create a blocked date range. Optional: property_id, start_date, end_date (plus 1 more).",
+      "method": "POST",
+      "path": "/v2/blockedDates",
+      "params": [
+        {
+          "name": "property_id",
+          "type": "integer",
+          "location": "body",
+          "description": "Property ID"
+        },
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "body",
+          "description": "Start date (YYYY-MM-DD)"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "body",
+          "description": "End date (YYYY-MM-DD)"
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "location": "body",
+          "description": "Reason for blocking"
+        }
+      ]
+    },
+    {
+      "name": "blocked_dates_list",
+      "description": "List blocked dates. Required: property_id. Optional: from, to. Returns array.",
+      "method": "GET",
+      "path": "/v2/blockedDates",
+      "params": [
+        {
+          "name": "property_id",
+          "type": "integer",
+          "location": "query",
+          "description": "Property ID",
+          "required": true
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "location": "query",
+          "description": "Start date (YYYY-MM-DD)"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "location": "query",
+          "description": "End date (YYYY-MM-DD)"
+        }
+      ]
+    },
+    {
+      "name": "bookings_create",
+      "description": "Create a new booking. Optional: property_id, guest_id, arrival (plus 5 more).",
+      "method": "POST",
+      "path": "/v2/bookings",
+      "params": [
+        {
+          "name": "property_id",
+          "type": "integer",
+          "location": "body",
+          "description": "Property ID"
+        },
+        {
+          "name": "guest_id",
+          "type": "integer",
+          "location": "body",
+          "description": "Guest ID"
+        },
+        {
+          "name": "arrival",
+          "type": "string",
+          "location": "body",
+          "description": "Arrival date (YYYY-MM-DD)"
+        },
+        {
+          "name": "departure",
+          "type": "string",
+          "location": "body",
+          "description": "Departure date (YYYY-MM-DD)"
+        },
+        {
+          "name": "adults",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of adults"
+        },
+        {
+          "name": "children",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of children"
+        },
+        {
+          "name": "pets",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of pets"
+        },
+        {
+          "name": "notes",
+          "type": "string",
+          "location": "body",
+          "description": "Booking notes"
+        }
+      ]
+    },
+    {
+      "name": "bookings_get",
+      "description": "Get a booking by ID. Required: id. Optional: include_charges, include_guest.",
+      "method": "GET",
+      "path": "/v2/bookings/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        },
+        {
+          "name": "include_charges",
+          "type": "boolean",
+          "location": "query",
+          "description": "Include charges in response"
+        },
+        {
+          "name": "include_guest",
+          "type": "boolean",
+          "location": "query",
+          "description": "Include guest details in response"
+        }
+      ]
+    },
+    {
+      "name": "bookings_list",
+      "description": "List all bookings. Optional: since_utc, from, to (plus 5 more). Returns array.",
+      "method": "GET",
+      "path": "/v2/bookings",
+      "params": [
+        {
+          "name": "since_utc",
+          "type": "string",
+          "location": "query",
+          "description": "Filter bookings updated since this UTC timestamp"
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "location": "query",
+          "description": "Start date filter (YYYY-MM-DD)"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "location": "query",
+          "description": "End date filter (YYYY-MM-DD)"
+        },
+        {
+          "name": "property_ids",
+          "type": "string",
+          "location": "query",
+          "description": "Comma-separated list of property IDs"
+        },
+        {
+          "name": "include_charges",
+          "type": "boolean",
+          "location": "query",
+          "description": "Include charges in response"
+        },
+        {
+          "name": "include_guest",
+          "type": "boolean",
+          "location": "query",
+          "description": "Include guest details in response"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "query",
+          "description": "Maximum number of results to return"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "location": "query",
+          "description": "Pagination offset"
+        }
+      ]
+    },
+    {
+      "name": "fields_get",
+      "description": "Get a custom field by ID. Required: id.",
+      "method": "GET",
+      "path": "/v2/fields/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The field identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "fields_list",
+      "description": "List all custom field definitions. Optional: type. Returns array.",
+      "method": "GET",
+      "path": "/v2/fields",
+      "params": [
+        {
+          "name": "type",
+          "type": "string",
+          "location": "query",
+          "description": "Filter fields by type (booking, guest, property)"
+        }
+      ]
+    },
+    {
+      "name": "guests_create",
+      "description": "Create a new guest. Optional: first_name, last_name, email_address (plus 3 more).",
+      "method": "POST",
+      "path": "/v2/guests",
+      "params": [
+        {
+          "name": "first_name",
+          "type": "string",
+          "location": "body",
+          "description": "Guest first name"
+        },
+        {
+          "name": "last_name",
+          "type": "string",
+          "location": "body",
+          "description": "Guest last name"
+        },
+        {
+          "name": "email_address",
+          "type": "string",
+          "location": "body",
+          "description": "Guest email address"
+        },
+        {
+          "name": "home_phone",
+          "type": "string",
+          "location": "body",
+          "description": "Home phone number"
+        },
+        {
+          "name": "cell_phone",
+          "type": "string",
+          "location": "body",
+          "description": "Cell phone number"
+        },
+        {
+          "name": "address",
+          "type": "object",
+          "location": "body",
+          "description": "Guest address"
+        }
+      ]
+    },
+    {
+      "name": "guests_get",
+      "description": "Get a guest by ID. Required: id.",
+      "method": "GET",
+      "path": "/v2/guests/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The guest identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "guests_list",
+      "description": "List all guests. Optional: created_since_utc, updated_since_utc, q (plus 2 more). Returns array.",
+      "method": "GET",
+      "path": "/v2/guests",
+      "params": [
+        {
+          "name": "created_since_utc",
+          "type": "string",
+          "location": "query",
+          "description": "Filter guests created since this UTC timestamp"
+        },
+        {
+          "name": "updated_since_utc",
+          "type": "string",
+          "location": "query",
+          "description": "Filter guests updated since this UTC timestamp"
+        },
+        {
+          "name": "q",
+          "type": "string",
+          "location": "query",
+          "description": "Search query"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "query",
+          "description": "Maximum number of results to return"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "location": "query",
+          "description": "Pagination offset"
+        }
+      ]
+    },
+    {
+      "name": "guests_update",
+      "description": "Update a guest. Required: id. Optional: first_name, last_name, email_address. Partial update.",
+      "method": "PATCH",
+      "path": "/v2/guests/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The guest identifier",
+          "required": true
+        },
+        {
+          "name": "first_name",
+          "type": "string",
+          "location": "body",
+          "description": "Guest first name"
+        },
+        {
+          "name": "last_name",
+          "type": "string",
+          "location": "body",
+          "description": "Guest last name"
+        },
+        {
+          "name": "email_address",
+          "type": "string",
+          "location": "body",
+          "description": "Guest email address"
+        }
+      ]
+    },
+    {
+      "name": "inquiries_get",
+      "description": "Get an inquiry by ID. Required: id.",
+      "method": "GET",
+      "path": "/v2/inquiries/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The inquiry identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "inquiries_list",
+      "description": "List all inquiries. Optional: since_utc, property_ids, limit (plus 1 more). Returns array.",
+      "method": "GET",
+      "path": "/v2/inquiries",
+      "params": [
+        {
+          "name": "since_utc",
+          "type": "string",
+          "location": "query",
+          "description": "Filter inquiries since this UTC timestamp"
+        },
+        {
+          "name": "property_ids",
+          "type": "string",
+          "location": "query",
+          "description": "Comma-separated list of property IDs"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "query",
+          "description": "Maximum number of results to return"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "location": "query",
+          "description": "Pagination offset"
+        }
+      ]
+    },
+    {
+      "name": "listings_get",
+      "description": "Get a listing by ID. Required: id.",
+      "method": "GET",
+      "path": "/v2/listings/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The listing identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "listings_list",
+      "description": "List all listings. Optional: property_ids, include_descriptions, include_images (plus 3 more). Returns array.",
+      "method": "GET",
+      "path": "/v2/listings",
+      "params": [
+        {
+          "name": "property_ids",
+          "type": "string",
+          "location": "query",
+          "description": "Comma-separated list of property IDs"
+        },
+        {
+          "name": "include_descriptions",
+          "type": "boolean",
+          "location": "query",
+          "description": "Include listing descriptions"
+        },
+        {
+          "name": "include_images",
+          "type": "boolean",
+          "location": "query",
+          "description": "Include listing images"
+        },
+        {
+          "name": "include_amenities",
+          "type": "boolean",
+          "location": "query",
+          "description": "Include listing amenities"
+        },
+        {
+          "name": "include_rooms",
+          "type": "boolean",
+          "location": "query",
+          "description": "Include listing rooms"
+        },
+        {
+          "name": "include_bathrooms",
+          "type": "boolean",
+          "location": "query",
+          "description": "Include listing bathrooms"
+        }
+      ]
+    },
+    {
+      "name": "messages_get",
+      "description": "Get a message by ID. Required: id.",
+      "method": "GET",
+      "path": "/v2/messages/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The message identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "messages_list",
+      "description": "List messages. Optional: since_utc, booking_id, limit (plus 1 more). Returns array.",
+      "method": "GET",
+      "path": "/v2/messages",
+      "params": [
+        {
+          "name": "since_utc",
+          "type": "string",
+          "location": "query",
+          "description": "Filter messages since this UTC timestamp"
+        },
+        {
+          "name": "booking_id",
+          "type": "integer",
+          "location": "query",
+          "description": "Filter by booking ID"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "query",
+          "description": "Maximum number of results to return"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "location": "query",
+          "description": "Pagination offset"
+        }
+      ]
+    },
+    {
+      "name": "properties_get",
+      "description": "Get a property by ID. Required: id. Optional: include_tags, include_fields.",
+      "method": "GET",
+      "path": "/v2/properties/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The property identifier",
+          "required": true
+        },
+        {
+          "name": "include_tags",
+          "type": "boolean",
+          "location": "query",
+          "description": "Include tags in response"
+        },
+        {
+          "name": "include_fields",
+          "type": "boolean",
+          "location": "query",
+          "description": "Include custom fields in response"
+        }
+      ]
+    },
+    {
+      "name": "properties_list",
+      "description": "List all properties. Optional: include_tags, include_fields, include_listing_numbers (plus 1 more). Returns array.",
+      "method": "GET",
+      "path": "/v2/properties",
+      "params": [
+        {
+          "name": "include_tags",
+          "type": "boolean",
+          "location": "query",
+          "description": "Include tags in response"
+        },
+        {
+          "name": "include_fields",
+          "type": "boolean",
+          "location": "query",
+          "description": "Include custom fields in response"
+        },
+        {
+          "name": "include_listing_numbers",
+          "type": "boolean",
+          "location": "query",
+          "description": "Include channel listing numbers"
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "location": "query",
+          "description": "Filter by active status"
+        }
+      ]
+    },
+    {
+      "name": "quotes_create",
+      "description": "Create a new quote. Optional: property_id, arrival, departure (plus 4 more).",
+      "method": "POST",
+      "path": "/v2/quotes",
+      "params": [
+        {
+          "name": "property_id",
+          "type": "integer",
+          "location": "body",
+          "description": "Property ID"
+        },
+        {
+          "name": "arrival",
+          "type": "string",
+          "location": "body",
+          "description": "Arrival date (YYYY-MM-DD)"
+        },
+        {
+          "name": "departure",
+          "type": "string",
+          "location": "body",
+          "description": "Departure date (YYYY-MM-DD)"
+        },
+        {
+          "name": "adults",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of adults"
+        },
+        {
+          "name": "children",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of children"
+        },
+        {
+          "name": "pets",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of pets"
+        },
+        {
+          "name": "guest_id",
+          "type": "integer",
+          "location": "body",
+          "description": "Guest ID"
+        }
+      ]
+    },
+    {
+      "name": "quotes_get",
+      "description": "Get a quote by ID. Required: id.",
+      "method": "GET",
+      "path": "/v2/quotes/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The quote identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "quotes_list",
+      "description": "List all quotes. Optional: since_utc, property_ids, limit (plus 1 more). Returns array.",
+      "method": "GET",
+      "path": "/v2/quotes",
+      "params": [
+        {
+          "name": "since_utc",
+          "type": "string",
+          "location": "query",
+          "description": "Filter quotes since this UTC timestamp"
+        },
+        {
+          "name": "property_ids",
+          "type": "string",
+          "location": "query",
+          "description": "Comma-separated list of property IDs"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "query",
+          "description": "Maximum number of results to return"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "location": "query",
+          "description": "Pagination offset"
+        }
+      ]
+    },
+    {
+      "name": "reviews_get",
+      "description": "Get a review by ID. Required: id.",
+      "method": "GET",
+      "path": "/v2/reviews/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The review identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reviews_list",
+      "description": "List all reviews. Optional: since_utc, property_ids, limit (plus 1 more). Returns array.",
+      "method": "GET",
+      "path": "/v2/reviews",
+      "params": [
+        {
+          "name": "since_utc",
+          "type": "string",
+          "location": "query",
+          "description": "Filter reviews since this UTC timestamp"
+        },
+        {
+          "name": "property_ids",
+          "type": "string",
+          "location": "query",
+          "description": "Comma-separated list of property IDs"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "query",
+          "description": "Maximum number of results to return"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "location": "query",
+          "description": "Pagination offset"
+        }
+      ]
+    },
+    {
+      "name": "spotrates_list",
+      "description": "List spot rates. Required: property_id. Optional: from, to. Returns array.",
+      "method": "GET",
+      "path": "/v2/spotrates",
+      "params": [
+        {
+          "name": "property_id",
+          "type": "integer",
+          "location": "query",
+          "description": "Property ID",
+          "required": true
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "location": "query",
+          "description": "Start date (YYYY-MM-DD)"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "location": "query",
+          "description": "End date (YYYY-MM-DD)"
+        }
+      ]
+    },
+    {
+      "name": "tags_get",
+      "description": "Get a tag by ID. Required: id.",
+      "method": "GET",
+      "path": "/v2/tags/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The tag identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "tags_list",
+      "description": "List all tags. Optional: type. Returns array.",
+      "method": "GET",
+      "path": "/v2/tags",
+      "params": [
+        {
+          "name": "type",
+          "type": "string",
+          "location": "query",
+          "description": "Filter tags by type"
+        }
+      ]
+    },
+    {
+      "name": "threads_get",
+      "description": "Get a thread by ID. Required: id.",
+      "method": "GET",
+      "path": "/v2/threads/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The thread identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "threads_list",
+      "description": "List message threads. Optional: since_utc, limit, offset. Returns array.",
+      "method": "GET",
+      "path": "/v2/threads",
+      "params": [
+        {
+          "name": "since_utc",
+          "type": "string",
+          "location": "query",
+          "description": "Filter threads since this UTC timestamp"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "query",
+          "description": "Maximum number of results to return"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "location": "query",
+          "description": "Pagination offset"
+        }
+      ]
+    },
+    {
+      "name": "users_me",
+      "description": "Get the currently authenticated user.",
+      "method": "GET",
+      "path": "/v2/users/me",
+      "params": []
+    }
+  ]
+}

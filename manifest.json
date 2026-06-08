@@ -1,0 +1,47 @@
+{
+  "manifest_version": "0.3",
+  "name": "ownerrez-pp-mcp",
+  "display_name": "Ownerrez",
+  "version": "0.0.0",
+  "description": "CLI for ownerrez",
+  "author": {
+    "name": "CLI Printing Press"
+  },
+  "license": "Apache-2.0",
+  "server": {
+    "type": "binary",
+    "entry_point": "bin/ownerrez-pp-mcp",
+    "mcp_config": {
+      "command": "${__dirname}/bin/ownerrez-pp-mcp",
+      "args": [],
+      "env": {
+        "OWNERREZ_ACCESS_TOKEN": "${user_config.ownerrez_access_token}",
+        "OWNERREZ_USERNAME": "${user_config.ownerrez_username}"
+      }
+    }
+  },
+  "user_config": {
+    "ownerrez_access_token": {
+      "type": "string",
+      "title": "OWNERREZ_ACCESS_TOKEN",
+      "description": "Sets OWNERREZ_ACCESS_TOKEN for the Ownerrez MCP server.",
+      "sensitive": true,
+      "required": true
+    },
+    "ownerrez_username": {
+      "type": "string",
+      "title": "OWNERREZ_USERNAME",
+      "description": "Sets OWNERREZ_USERNAME for the Ownerrez MCP server.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=1.0.0",
+    "platforms": [
+      "darwin",
+      "linux",
+      "win32"
+    ]
+  }
+}

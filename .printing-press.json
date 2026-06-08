@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-06-08T10:53:34.701445Z",
+  "printing_press_version": "4.24.0",
+  "api_name": "ownerrez",
+  "display_name": "Ownerrez",
+  "cli_name": "ownerrez-pp-cli",
+  "creator": {
+    "handle": "PiersThackray",
+    "name": "DigiGrowthAgency"
+  },
+  "owner": "piersthackray",
+  "printer": "PiersThackray",
+  "printer_name": "DigiGrowthAgency",
+  "run_id": "20260608-125121",
+  "description": "CLI for ownerrez",
+  "mcp_binary": "ownerrez-pp-mcp",
+  "mcp_tool_count": 30,
+  "mcp_ready": "full",
+  "api_version": "1.0.0",
+  "auth_type": "oauth2",
+  "auth_env_vars": [
+    "OWNERREZ_ACCESS_TOKEN",
+    "OWNERREZ_USERNAME"
+  ]
+}
